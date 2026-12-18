@@ -127,6 +127,87 @@
   color: #ffffff;
 }
 
+/* The Clock floating companion animations */
+@keyframes clock-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1.5deg);
+  }
+}
+
+@keyframes clock-aura-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.09);
+  }
+}
+
+@keyframes clock-blink {
+  0%, 90%, 100% {
+    transform: scaleY(1);
+  }
+  94%, 96% {
+    transform: scaleY(0.12);
+  }
+}
+
+@keyframes clock-hand-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clock-float {
+  animation: clock-float 3.8s ease-in-out infinite;
+}
+
+.clock-float-active {
+  animation: clock-float 2.1s ease-in-out infinite;
+}
+
+.clock-aura {
+  animation: clock-aura-pulse 3.2s ease-in-out infinite;
+}
+
+.clock-eye {
+  transform-origin: center;
+  animation: clock-blink 4.6s ease-in-out infinite;
+}
+
+.clock-second-hand {
+  transform-origin: 32px 34px;
+  animation: clock-hand-spin 12s linear infinite;
+}
+
+.clock-second-hand-running {
+  transform-origin: 32px 34px;
+  animation: clock-hand-spin 3s linear infinite;
+}
+
+@keyframes clock-dot-bounce {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.clock-typing-dot {
+  animation: clock-dot-bounce 1.2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

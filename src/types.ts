@@ -175,3 +175,19 @@ export interface ReminderItem {
   done: boolean;
   createdAt: string;
 }
+
+export interface ClockMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  timestamp: string;
+  isError?: boolean;
+  suggestedTimerMinutes?: number;
+}
+
+export interface ClockChatContext {
+  activeView: string;
+  qualification: string;
+  selectedExam?: string;
+  timerStatus?: string;
+}

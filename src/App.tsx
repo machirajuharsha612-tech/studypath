@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Bookmark } from 'lucide-react';
 import { EXAMS } from './data/exams';
 import { QUALIFICATIONS, SKILL_CATALOG } from './data/skills';
+import { ClockAssistant } from './components/ClockAssistant';
 import { DiscoverView } from './components/DiscoverView';
 import { ExamDetailView } from './components/ExamDetailView';
 import { ExamListCard } from './components/ExamListCard';
@@ -518,16 +519,29 @@ export default function App() {
 
   if (showOnboarding) {
     return (
-      <OnboardingWizard
-        initialProfile={profile}
-        onComplete={handleCompleteOnboarding}
-        onSkipToExplore={() => {
-          setProfile((p) => ({ ...p, onboardingComplete: true }));
-          setEligibleOnly(false);
-          setSortBy('nearest');
-          setShowOnboarding(false);
-        }}
-      />
+      <>
+        <OnboardingWizard
+          initialProfile={profile}
+          onComplete={handleCompleteOnboarding}
+          onSkipToExplore={() => {
+            setProfile((p) => ({ ...p, onboardingComplete: true }));
+            setEligibleOnly(false);
+            setSortBy('nearest');
+            setShowOnboarding(false);
+          }}
+        />
+        <ClockAssistant
+          context={{
+            activeView: 'onboarding',
+            qualification: qualificationOption.shortLabel,
+          }}
+          onOpenStudyRoom={() => {
+            setProfile((p) => ({ ...p, onboardingComplete: true }));
+            setShowOnboarding(false);
+            setActiveView('studyroom');
+          }}
+        />
+      </>
     );
   }
 
@@ -693,7 +707,7 @@ export default function App() {
           )}
         </main>
 
-        <footer className="mt-10 border-t border-white/10 bg-[#08101f]/60">
+        <footer className="mt-10 border-t border-white/10 bg-[#08101f]/60 pb-20 lg:pb-0">
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:px-6">
             <p>
               <span className="font-display font-semibold text-white">ExamPath</span>
@@ -706,6 +720,21 @@ export default function App() {
           </div>
         </footer>
       </div>
+
+      <ClockAssistant
+        context={{
+          activeView,
+          qualification: qualificationOption.shortLabel,
+          selectedExam:
+            activeView === 'detail' || activeView === 'materials'
+              ? selectedResult.exam.name
+              : undefined,
+        }}
+        onOpenStudyRoom={() => {
+          setActiveView('studyroom');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
     </div>
   );
 }
