@@ -1,0 +1,6 @@
+{
+  "name": "ExamPath — Student Exam & Skill Guide",
+  "description": "Discover college entrance, M.Tech, government, and technical exams tailored to your qualification and skills, with upcoming dates, syllabus breakdowns, and curated study materials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
